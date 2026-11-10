@@ -1,0 +1,55 @@
+/*
+ * Grid-paper background based on the CSS Gradient Grid Paper concept by Simey.
+ * Applied to the document background so it does not add markup or block clicks.
+ */
+body {
+	--sfgb-light-bg: hsl(var(--sfgb-hue, 210) 50% 96%);
+	--sfgb-dark-bg: hsl(var(--sfgb-hue, 210) 20% 13%);
+	--sfgb-bg: light-dark(var(--sfgb-light-bg), var(--sfgb-dark-bg));
+	--sfgb-minor: light-dark(
+		hsl(var(--sfgb-hue, 210) 60% 20% / calc(var(--sfgb-opacity, .25) * .125)),
+		hsl(var(--sfgb-hue, 210) 60% 80% / calc(var(--sfgb-opacity, .25) * .125))
+	);
+	--sfgb-major: light-dark(
+		hsl(var(--sfgb-hue, 210) 60% 20% / calc(var(--sfgb-opacity, .25) * .35)),
+		hsl(var(--sfgb-hue, 210) 60% 80% / calc(var(--sfgb-opacity, .25) * .35))
+	);
+	--sfgb-cross: light-dark(
+		hsl(var(--sfgb-hue, 210) 60% 20% / var(--sfgb-opacity, .25)),
+		hsl(var(--sfgb-hue, 210) 60% 80% / var(--sfgb-opacity, .25))
+	);
+	--sfgb-lines-y: linear-gradient(var(--sfgb-minor) 0 1px, transparent 1px var(--sfgb-gap, 12px));
+	--sfgb-lines-x: linear-gradient(to right, var(--sfgb-minor) 0 1px, transparent 1px var(--sfgb-gap, 12px));
+	--sfgb-major-y: linear-gradient(var(--sfgb-major) 0 1px, transparent 1px calc(var(--sfgb-gap, 12px) * 5));
+	--sfgb-major-x: linear-gradient(to right, var(--sfgb-major) 0 1px, transparent 1px calc(var(--sfgb-gap, 12px) * 5));
+	--sfgb-cross-y: linear-gradient(var(--sfgb-cross) 0 1px, transparent 1px calc(var(--sfgb-gap, 12px) * 5));
+	--sfgb-cross-x: linear-gradient(to right, var(--sfgb-cross) 0 1px, transparent 1px calc(var(--sfgb-gap, 12px) * 5));
+	--sfgb-cross-mask: radial-gradient(circle at center, transparent calc(var(--sfgb-gap, 12px) / 2), var(--sfgb-bg) calc(var(--sfgb-gap, 12px) / 2) 100%);
+	background-color: var(--sfgb-bg) !important;
+	background-image:
+		var(--sfgb-lines-y),
+		var(--sfgb-lines-x),
+		var(--sfgb-major-y),
+		var(--sfgb-major-x),
+		var(--sfgb-cross-mask),
+		var(--sfgb-cross-y),
+		var(--sfgb-cross-x) !important;
+	background-size:
+		var(--sfgb-gap, 12px) var(--sfgb-gap, 12px),
+		var(--sfgb-gap, 12px) var(--sfgb-gap, 12px),
+		calc(var(--sfgb-gap, 12px) * 5) calc(var(--sfgb-gap, 12px) * 5),
+		calc(var(--sfgb-gap, 12px) * 5) calc(var(--sfgb-gap, 12px) * 5),
+		calc(var(--sfgb-gap, 12px) * 5) calc(var(--sfgb-gap, 12px) * 5),
+		calc(var(--sfgb-gap, 12px) * 5) calc(var(--sfgb-gap, 12px) * 5),
+		calc(var(--sfgb-gap, 12px) * 5) calc(var(--sfgb-gap, 12px) * 5) !important;
+	background-position:
+		var(--sfgb-border, 16px) var(--sfgb-border, 16px),
+		var(--sfgb-border, 16px) var(--sfgb-border, 16px),
+		var(--sfgb-border, 16px) var(--sfgb-border, 16px),
+		var(--sfgb-border, 16px) var(--sfgb-border, 16px),
+		calc(var(--sfgb-border, 16px) - var(--sfgb-gap, 12px) * 2.5) calc(var(--sfgb-border, 16px) - var(--sfgb-gap, 12px) * 2.5),
+		var(--sfgb-border, 16px) var(--sfgb-border, 16px),
+		var(--sfgb-border, 16px) var(--sfgb-border, 16px) !important;
+	background-attachment: fixed !important;
+	background-repeat: repeat !important;
+}
